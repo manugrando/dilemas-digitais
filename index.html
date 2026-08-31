@@ -1,81 +1,90 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internet Segura para Idosos</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Internet Segura para Idosos</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
 <header>
-    <h1>Internet Segura para a Melhor Idade</h1>
-    <p>Aprenda a usar a tecnologia com segurança, tranquilidade e confiança.</p>
+<h1>Internet Segura para a Melhor Idade</h1>
+<p>Aprenda a navegar com segurança e confiança.</p>
 </header>
 
+
 <nav>
-    <a href="#dicas">Dicas</a>
-    <a href="#golpes">Golpes</a>
-    <a href="#quiz">Quiz</a>
+<a href="#dicas">Dicas</a>
+<a href="#quiz">Quiz</a>
 </nav>
 
 
-<section class="hero">
-    <img src="https://www.gov.br/governodigital/pt-br/identidade/identidade-digital-para-gestores-publicos/imagens/mulher-mais-velha-sorridente-segurando-smartphone-ao-ar-livre%20%281%29.jpg/view" 
-    alt="Pessoa idosa usando celular">
+<section class="inicio">
 
-    <div>
-        <h2>Tecnologia com segurança</h2>
-        <p>
-            A internet facilita a comunicação com familiares,
-            pagamentos, pesquisas e entretenimento.
-            Com alguns cuidados, é possível aproveitar todos esses benefícios.
-        </p>
-    </div>
+<img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df"
+alt="Pessoa idosa usando computador">
+
+
+<div>
+<h2>A tecnologia pode ser sua amiga</h2>
+
+<p>
+A internet permite conversar com familiares,
+assistir vídeos, fazer compras e acessar serviços.
+Mas é importante conhecer os riscos.
+</p>
+
+</div>
+
 </section>
+
 
 
 <section id="dicas">
 
-<h2>Principais cuidados na internet</h2>
+<h2>Cuidados importantes</h2>
+
 
 <div class="cards">
 
+
 <div class="card">
-<h3>🔒 Senhas seguras</h3>
+<h3>🔐 Proteja suas senhas</h3>
 <p>
-Use senhas diferentes para cada serviço.
-Evite datas de nascimento e informações fáceis.
+Não use datas de nascimento e não compartilhe suas senhas.
 </p>
 </div>
 
 
 <div class="card">
-<h3>📱 WhatsApp protegido</h3>
+<h3>📱 Cuidado no WhatsApp</h3>
 <p>
 Nunca envie códigos recebidos por SMS.
-Golpistas podem tentar acessar sua conta.
 </p>
 </div>
 
 
 <div class="card">
-<h3>💳 Bancos e pagamentos</h3>
+<h3>💰 Golpes financeiros</h3>
 <p>
-Bancos nunca pedem senhas ou códigos por mensagens.
-Desconfie de pedidos urgentes.
+Desconfie de mensagens pedindo dinheiro.
 </p>
 </div>
 
 
 <div class="card">
-<h3>🔎 Links desconhecidos</h3>
+<h3>🔗 Links suspeitos</h3>
 <p>
-Não clique em links enviados por pessoas desconhecidas.
-Eles podem roubar informações.
+Não clique em links desconhecidos.
 </p>
 </div>
+
 
 </div>
 
@@ -83,42 +92,24 @@ Eles podem roubar informações.
 
 
 
-<section id="golpes">
+<section>
 
-<h2>Golpes mais comuns</h2>
-
-<img class="imagem" 
-src="https://www.gov.br/governodigital/pt-br/capacitacao/capacita-gov-br/midia/imagens">
+<h2>Soluções para usar a internet com segurança</h2>
 
 <ul>
-<li>Falso funcionário do banco.</li>
-<li>Mensagem de familiar pedindo dinheiro.</li>
-<li>Prêmios e promoções falsas.</li>
-<li>Sites falsos para roubar senhas.</li>
-<li>Aplicativos maliciosos.</li>
-</ul>
 
-</section>
+<li>Atualize sempre o celular.</li>
 
-
-
-<section class="solucoes">
-
-<h2>Como se proteger</h2>
-
-<ol>
-
-<li>Mantenha celular e aplicativos atualizados.</li>
+<li>Use antivírus quando possível.</li>
 
 <li>Ative a confirmação em duas etapas.</li>
 
-<li>Converse com familiares quando tiver dúvidas.</li>
+<li>Peça ajuda quando tiver dúvidas.</li>
 
 <li>Confira informações antes de compartilhar.</li>
 
-<li>Nunca tenha vergonha de pedir ajuda.</li>
+</ul>
 
-</ol>
 
 </section>
 
@@ -126,15 +117,22 @@ src="https://www.gov.br/governodigital/pt-br/capacitacao/capacita-gov-br/midia/i
 
 <section id="quiz">
 
-<h2>Quiz: Você sabe se proteger?</h2>
 
-<div id="pergunta"></div>
+<h2>Quiz de Segurança</h2>
 
-<button onclick="responder(0)" id="a"></button>
-<button onclick="responder(1)" id="b"></button>
-<button onclick="responder(2)" id="c"></button>
+
+<h3 id="pergunta"></h3>
+
+
+<button onclick="responder(0)" id="opcao0"></button>
+
+<button onclick="responder(1)" id="opcao1"></button>
+
+<button onclick="responder(2)" id="opcao2"></button>
+
 
 <p id="resultado"></p>
+
 
 </section>
 
@@ -142,14 +140,14 @@ src="https://www.gov.br/governodigital/pt-br/capacitacao/capacita-gov-br/midia/i
 
 <footer>
 
-<p>
-© 2026 - Internet Segura para Idosos
-</p>
+Internet Segura para Idosos © 2026
 
 </footer>
 
 
+
 <script src="script.js"></script>
+
 
 </body>
 </html>

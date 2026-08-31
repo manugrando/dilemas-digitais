@@ -1,75 +1,78 @@
-const perguntas = [
+let perguntas=[
 
 {
-pergunta:"Você recebeu uma mensagem pedindo seu código do WhatsApp. O que fazer?",
+texto:"Você recebeu uma mensagem pedindo sua senha. O que fazer?",
 opcoes:[
-"Enviar rapidamente",
-"Não enviar e verificar a situação",
-"Publicar nas redes sociais"
+"Enviar a senha",
+"Ignorar e verificar a informação",
+"Compartilhar com amigos"
 ],
-correta:1
+resposta:1
 },
 
 
 {
-pergunta:"Qual é uma boa prática para senhas?",
+texto:"Qual atitude deixa uma senha mais segura?",
 opcoes:[
-"Usar a mesma senha em tudo",
-"Usar senha com nome e aniversário",
-"Criar senhas diferentes e difíceis"
+"Usar uma senha diferente para cada conta",
+"Usar apenas seu nome",
+"Usar 123456"
 ],
-correta:2
+resposta:0
 },
 
 
 {
-pergunta:"Um banco pediu sua senha pelo WhatsApp. O que fazer?",
+texto:"Um desconhecido enviou um link dizendo que você ganhou um prêmio. O que fazer?",
 opcoes:[
-"Informar a senha",
-"Desconfiar e procurar o banco pelos canais oficiais",
-"Enviar para confirmar"
+"Clicar imediatamente",
+"Enviar seus dados",
+"Não clicar e verificar a mensagem"
 ],
-correta:1
+resposta:2
 }
 
 ];
 
 
-let atual=0;
+let numero=0;
 let pontos=0;
 
 
 function carregar(){
 
 document.getElementById("pergunta").innerHTML =
-"<h3>"+perguntas[atual].pergunta+"</h3>";
+perguntas[numero].texto;
 
 
-document.getElementById("a").innerHTML =
-perguntas[atual].opcoes[0];
+document.getElementById("opcao0").innerHTML =
+perguntas[numero].opcoes[0];
 
-document.getElementById("b").innerHTML =
-perguntas[atual].opcoes[1];
 
-document.getElementById("c").innerHTML =
-perguntas[atual].opcoes[2];
+document.getElementById("opcao1").innerHTML =
+perguntas[numero].opcoes[1];
+
+
+document.getElementById("opcao2").innerHTML =
+perguntas[numero].opcoes[2];
 
 }
 
 
-function responder(resposta){
+function responder(valor){
 
-if(resposta === perguntas[atual].correta){
+
+if(valor==perguntas[numero].resposta){
 
 pontos++;
 
 }
 
 
-atual++;
+numero++;
 
 
-if(atual < perguntas.length){
+if(numero < perguntas.length){
 
 carregar();
 
@@ -77,14 +80,19 @@ carregar();
 
 else{
 
-document.getElementById("pergunta").innerHTML =
-"Quiz finalizado!";
 
-document.getElementById("resultado").innerHTML =
-"Você acertou "+pontos+" de "+perguntas.length+" perguntas.";
+document.getElementById("pergunta").innerHTML=
+"Quiz concluído!";
 
-document.querySelectorAll("button")
-.forEach(botao=>botao.style.display="none");
+
+document.getElementById("resultado").innerHTML=
+"Você acertou "+pontos+" de "+perguntas.length;
+
+
+document.querySelectorAll("button").forEach(
+b=>b.style.display="none"
+);
+
 
 }
 
