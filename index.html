@@ -1,153 +1,161 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Internet Segura para Idosos</title>
-
-<link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilemas Digitais & UX | Curso UX e Acessibilidade</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-<h1>Internet Segura para a Melhor Idade</h1>
-<p>Aprenda a navegar com segurança e confiança.</p>
-</header>
-
-
-<nav>
-<a href="#dicas">Dicas</a>
-<a href="#quiz">Quiz</a>
-</nav>
-
-
-<section class="inicio">
-
-<img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df"
-alt="Pessoa idosa usando computador">
-
-
-<div>
-<h2>A tecnologia pode ser sua amiga</h2>
-
-<p>
-A internet permite conversar com familiares,
-assistir vídeos, fazer compras e acessar serviços.
-Mas é importante conhecer os riscos.
-</p>
-
-</div>
-
-</section>
-
-
-
-<section id="dicas">
-
-<h2>Cuidados importantes</h2>
-
-
-<div class="cards">
-
-
-<div class="card">
-<h3>🔐 Proteja suas senhas</h3>
-<p>
-Não use datas de nascimento e não compartilhe suas senhas.
-</p>
-</div>
-
-
-<div class="card">
-<h3>📱 Cuidado no WhatsApp</h3>
-<p>
-Nunca envie códigos recebidos por SMS.
-</p>
-</div>
-
-
-<div class="card">
-<h3>💰 Golpes financeiros</h3>
-<p>
-Desconfie de mensagens pedindo dinheiro.
-</p>
-</div>
-
-
-<div class="card">
-<h3>🔗 Links suspeitos</h3>
-<p>
-Não clique em links desconhecidos.
-</p>
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<section>
-
-<h2>Soluções para usar a internet com segurança</h2>
-
-<ul>
-
-<li>Atualize sempre o celular.</li>
-
-<li>Use antivírus quando possível.</li>
-
-<li>Ative a confirmação em duas etapas.</li>
-
-<li>Peça ajuda quando tiver dúvidas.</li>
-
-<li>Confira informações antes de compartilhar.</li>
-
-</ul>
-
-
-</section>
-
-
-
-<section id="quiz">
-
-
-<h2>Quiz de Segurança</h2>
-
-
-<h3 id="pergunta"></h3>
-
-
-<button onclick="responder(0)" id="opcao0"></button>
-
-<button onclick="responder(1)" id="opcao1"></button>
-
-<button onclick="responder(2)" id="opcao2"></button>
-
-
-<p id="resultado"></p>
-
-
-</section>
-
-
-
-<footer>
-
-Internet Segura para Idosos © 2026
-
-</footer>
-
-
-
-<script src="script.js"></script>
-
-
+    <!-- Link de atalho para leitores de tela -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- BARRA DE FERRAMENTAS DE ACESSIBILIDADE E CABEÇALHO -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#home" class="logo" aria-label="Página inicial - Dilemas Digitais e UX">
+                Dilemas Digitais & UX
+            </a>
+
+            <!-- Navegação Principal -->
+            <nav class="nav" aria-label="Navegação Principal">
+                <ul class="nav-list">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#dilemas">Dilemas & Soluções</a></li>
+                    <li><a href="#quiz">Quiz Interativo</a></li>
+                </ul>
+            </nav>
+
+            <!-- Controles de Acessibilidade -->
+            <div class="accessibility-toolbar" aria-label="Ferramentas de Acessibilidade">
+                <button id="btn-theme" class="btn-tool" aria-pressed="false" aria-label="Alternar para modo escuro">
+                    🌙 <span class="tool-text">Tema</span>
+                </button>
+                <div class="font-controls" role="group" aria-label="Ajuste de tamanho da fonte">
+                    <button id="btn-font-decrease" class="btn-tool" aria-label="Diminuir tamanho do texto">A-</button>
+                    <button id="btn-font-reset" class="btn-tool" aria-label="Restaurar tamanho do texto padrão">A</button>
+                    <button id="btn-font-increase" class="btn-tool" aria-label="Aumentar tamanho do texto">A+</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="main-content">
+
+        <!-- SEÇÃO HERO / INTRODUÇÃO -->
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <h1>O Futuro da Web É Acessível e Ético</h1>
+                    <p>A tecnologia nos trouxe avanços incríveis, mas também gerou complexidades que afetam diretamente a experiência humana. Como profissionais da Web, nos deparamos com <strong>Dilemas Digitais</strong> que exigem escolhas de design centradas na empatia e na inclusão.</p>
+                    <a href="#dilemas" class="btn-primary">Explorar Dilemas</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" 
+                         alt="Uma pessoa usuária sorridente utilizando um notebook com leitores e ferramentas adaptativas na tela, representando inclusão digital.">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DILEMAS VS SOLUÇÕES -->
+        <section id="dilemas" class="dilemas-section">
+            <div class="container">
+                <h2 class="section-title">Dilemas Digitais e Soluções em UX</h2>
+                <p class="section-description">Confira como decisões conscientes de UX superam barreira de usabilidade e manipulação.</p>
+
+                <div class="cards-grid">
+                    
+                    <!-- Card 1 -->
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" 
+                             alt="Ilustração de telas de computador sobrepostas criando um ambiente confuso e poluído visualmente.">
+                        <div class="card-body">
+                            <span class="badge badge-dilemma">Dilema 1</span>
+                            <h3>Dark Patterns (Padrões Obscuros)</h3>
+                            <p><strong>O Problema:</strong> Interfaces desenhadas para enganar ou manipular usuários a tomar decisões involuntárias, como assinaturas ocultas ou botões de cancelamento escondidos.</p>
+                            <hr class="card-divider">
+                            <span class="badge badge-solution">Solução em UX</span>
+                            <p><strong>Transparência e Consentimento Clear:</strong> Interfaces diretas, botões de ação clara e opcionalidade explícita. O usuário deve ter autonomia total e facilidade para cancelar serviços.</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" 
+                             alt="Pessoa em uma cadeira de rodas operando um dispositivo digital com facilidade em um ambiente moderno.">
+                        <div class="card-body">
+                            <span class="badge badge-dilemma">Dilema 2</span>
+                            <h3>Exclusão e Barreiras de Acessibilidade</h3>
+                            <p><strong>O Problema:</strong> Sites construídos apenas para usuários sem deficiências visuais, motoras ou auditivas, ignorando leitores de tela e navegação por teclado.</p>
+                            <hr class="card-divider">
+                            <span class="badge badge-solution">Solução em UX</span>
+                            <p><strong>Design Universal (WCAG):</strong> Alto contraste de cores, uso adequado de marcação semântica HTML, suporte à navegação por teclado e descrições alternativas (`alt`) em imagens.</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="card">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" 
+                             alt="Mão segurando um celular exibindo notificações sem fim e alertas coloridos brilhantes.">
+                        <div class="card-body">
+                            <span class="badge badge-dilemma">Dilema 3</span>
+                            <h3>Sobrecarga Cognitiva e Vício</h3>
+                            <p><strong>O Problema:</strong> Design focado em prender a atenção a qualquer custo através de rolagem infinita, notificações intrusivas e sobrecarga de informações.</p>
+                            <hr class="card-divider">
+                            <span class="badge badge-solution">Solução em UX</span>
+                            <p><strong>Humane Design e Minimalismo:</strong> Páginas bem estruturadas com pontos de pausa, hierarquia visual limpa e controle do usuário sobre as notificações do sistema.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO QUIZ INTERATIVO -->
+        <section id="quiz" class="quiz-section">
+            <div class="container">
+                <h2 class="section-title">Quiz: Teste seus Conhecimentos</h2>
+                <p class="section-description">Responda às questões abaixo sobre diretrizes de UX e Acessibilidade Web.</p>
+
+                <div class="quiz-card" role="region" aria-live="polite" aria-label="Quiz sobre Acessibilidade e UX">
+                    <div id="quiz-container">
+                        <div class="quiz-progress" id="quiz-progress">Pergunta 1 de 3</div>
+                        <h3 id="quiz-question" class="quiz-question">Carregando pergunta...</h3>
+                        <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question">
+                            <!-- Opções inseridas via JS -->
+                        </div>
+                        <button id="btn-next-question" class="btn-primary btn-hidden">Próxima Pergunta</button>
+                    </div>
+
+                    <!-- Resultado Final -->
+                    <div id="quiz-result" class="quiz-result btn-hidden">
+                        <h3>Quiz Concluído!</h3>
+                        <p id="quiz-score-text"></p>
+                        <button id="btn-restart-quiz" class="btn-primary">Refazer Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <p>&copy; 2026 - Dilemas Digitais & UX. Todos os direitos reservados.</p>
+                <p class="accessibility-statement">
+                    <strong>Declaração de Acessibilidade:</strong> Este site foi projetado seguindo as diretrizes WCAG 2.1 nível AAA para garantir o acesso universal a todos os públicos.
+                </p>
+            </div>
+            <div class="footer-link">
+                <p>Este site é um projeto do curso <a href="#" target="_blank" rel="noopener noreferrer">UX e Acessibilidade</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
