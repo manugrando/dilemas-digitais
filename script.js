@@ -1,102 +1,189 @@
-let perguntas=[
+document.addEventListener('DOMContentLoaded', () => {
 
-{
-texto:"Você recebeu uma mensagem pedindo sua senha. O que fazer?",
-opcoes:[
-"Enviar a senha",
-"Ignorar e verificar a informação",
-"Compartilhar com amigos"
-],
-resposta:1
-},
+    /* ==========================================================================
+       1. GERENCIAMENTO DE MODO CLARO / ESCURO (DARK MODE)
+       ========================================================================== */
+    const btnTheme = document.getElementById('btn-theme');
+    const htmlElement = document.documentElement;
 
+    // Verifica preferência salva ou padrão do sistema operacional
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-{
-texto:"Qual atitude deixa uma senha mais segura?",
-opcoes:[
-"Usar uma senha diferente para cada conta",
-"Usar apenas seu nome",
-"Usar 123456"
-],
-resposta:0
-},
+    if (savedTheme) {
+        setTheme(savedTheme);
+    } else if (systemPrefersDark) {
+        setTheme('dark');
+    } else {
+        setTheme('light');
+    }
 
+    function setTheme(theme) {
+        htmlElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
 
-{
-texto:"Um desconhecido enviou um link dizendo que você ganhou um prêmio. O que fazer?",
-opcoes:[
-"Clicar imediatamente",
-"Enviar seus dados",
-"Não clicar e verificar a mensagem"
-],
-resposta:2
-}
+        if (theme === 'dark') {
+            btnTheme.setAttribute('aria-pressed', 'true');
+            btnTheme.innerHTML = '☀️ <span class="tool-text">Modo Claro</span>';
+            btnTheme.setAttribute('aria-label', 'Alternar para modo claro');
+        } else {
+            btnTheme.setAttribute('aria-pressed', 'false');
+            btnTheme.innerHTML = '🌙 <span class="tool-text">Modo Escuro</span>';
+            btnTheme.setAttribute('aria-label', 'Alternar para modo escuro');
+        }
+    }
 
-];
+    btnTheme.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        setTheme(newTheme);
+    });
 
+    /* ==========================================================================
+       2. CONTROLE DE TAMANHO DA FONTE (ACESSIBILIDADE RELATIVA)
+       ========================================================================== */
+    const btnIncrease = document.getElementById('btn-font-increase');
+    const btnDecrease = document.getElementById('btn-font-decrease');
+    const btnReset = document.getElementById('btn-font-reset');
 
-let numero=0;
-let pontos=0;
+    let currentFontScale = 100; // Porcentagem em relação aos 100% (16px base)
+    const minScale = 85;
+    const maxScale = 140;
+    const step = 15;
 
+    function updateFontSize(newScale) {
+        currentFontScale = newScale;
+        htmlElement.style.fontSize = `${currentFontScale}%`;
+    }
 
-function carregar(){
+    btnIncrease.addEventListener('click', () => {
+        if (currentFontScale + step <= maxScale) {
+            updateFontSize(currentFontScale + step);
+        }
+    });
 
-document.getElementById("pergunta").innerHTML =
-perguntas[numero].texto;
+    btnDecrease.addEventListener('click', () => {
+        if (currentFontScale - step >= minScale) {
+            updateFontSize(currentFontScale - step);
+        }
+    });
 
+    btnReset.addEventListener('click', () => {
+        updateFontSize(100);
+    });
 
-document.getElementById("opcao0").innerHTML =
-perguntas[numero].opcoes[0];
+    /* ==========================================================================
+       3. QUIZ INTERATIVO
+       ========================================================================== */
+    const quizData = [
+        {
+            question: "O que são 'Dark Patterns' no contexto de UX Design?",
+            options: [
+                "Interfaces que usam telas escuras para economizar bateria.",
+                "Estratégias de design criadas para manipular o usuário a realizar ações não planejadas.",
+                "Erros de código que quebram o layout do site."
+            ],
+            correct: 1
+        },
+        {
+            question: "Qual das opções é essencial para tornar imagens acessíveis a leitores de tela?",
+            options: [
+                "Aumentar o brilho da imagem.",
+                "Utilizar o atributo 'alt' com uma descrição significativa da imagem.",
+                "Inserir a imagem como plano de fundo via CSS."
+            ],
+            correct: 1
+        },
+        {
+            question: "Por que a navegação por teclado é fundamental para a acessibilidade web?",
+            options: [
+                "Atende pessoas com deficiência motora, visual ou que não utilizam mouse.",
+                "Serve apenas para programadores navegarem mais rápido.",
+                "É um recurso opcional que não impacta a experiência do usuário."
+            ],
+            correct: 0
+        }
+    ];
 
+    let currentQuestionIndex = 0;
+    let score = 0;
 
-document.getElementById("opcao1").innerHTML =
-perguntas[numero].opcoes[1];
+    const quizProgressEl = document.getElementById('quiz-progress');
+    const quizQuestionEl = document.getElementById('quiz-question');
+    const quizOptionsEl = document.getElementById('quiz-options');
+    const btnNextQuestion = document.getElementById('btn-next-question');
+    const quizContainer = document.getElementById('quiz-container');
+    const quizResult = document.getElementById('quiz-result');
+    const quizScoreText = document.getElementById('quiz-score-text');
+    const btnRestartQuiz = document.getElementById('btn-restart-quiz');
 
+    function loadQuestion() {
+        const currentData = quizData[currentQuestionIndex];
+        
+        quizProgressEl.textContent = `Pergunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+        quizQuestionEl.textContent = currentData.question;
+        quizOptionsEl.innerHTML = '';
+        btnNextQuestion.classList.add('btn-hidden');
 
-document.getElementById("opcao2").innerHTML =
-perguntas[numero].opcoes[2];
+        currentData.options.forEach((optionText, index) => {
+            const button = document.createElement('button');
+            button.classList.add('quiz-option-btn');
+            button.textContent = optionText;
+            button.setAttribute('role', 'radio');
+            button.setAttribute('aria-checked', 'false');
+            
+            button.addEventListener('click', () => selectOption(button, index, currentData.correct));
+            quizOptionsEl.appendChild(button);
+        });
+    }
 
-}
+    function selectOption(selectedBtn, selectedIndex, correctIndex) {
+        const buttons = quizOptionsEl.querySelectorAll('.quiz-option-btn');
+        
+        // Desabilita todos os botões após a seleção
+        buttons.forEach((btn, index) => {
+            btn.disabled = true;
+            if (index === correctIndex) {
+                btn.classList.add('correct');
+            }
+        });
 
+        if (selectedIndex === correctIndex) {
+            score++;
+            selectedBtn.setAttribute('aria-label', `${selectedBtn.textContent} - Resposta Correta`);
+        } else {
+            selectedBtn.classList.add('incorrect');
+            selectedBtn.setAttribute('aria-label', `${selectedBtn.textContent} - Resposta Incorreta`);
+        }
 
-function responder(valor){
+        btnNextQuestion.classList.remove('btn-hidden');
+        btnNextQuestion.focus(); // Move o foco para o botão de próxima pergunta
+    }
 
+    btnNextQuestion.addEventListener('click', () => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    });
 
-if(valor==perguntas[numero].resposta){
+    function showResults() {
+        quizContainer.classList.add('btn-hidden');
+        quizResult.classList.remove('btn-hidden');
+        quizScoreText.textContent = `Você acertou ${score} de ${quizData.length} perguntas!`;
+        quizResult.focus();
+    }
 
-pontos++;
+    btnRestartQuiz.addEventListener('click', () => {
+        currentQuestionIndex = 0;
+        score = 0;
+        quizResult.classList.add('btn-hidden');
+        quizContainer.classList.remove('btn-hidden');
+        loadQuestion();
+    });
 
-}
-
-
-numero++;
-
-
-if(numero < perguntas.length){
-
-carregar();
-
-}
-
-else{
-
-
-document.getElementById("pergunta").innerHTML=
-"Quiz concluído!";
-
-
-document.getElementById("resultado").innerHTML=
-"Você acertou "+pontos+" de "+perguntas.length;
-
-
-document.querySelectorAll("button").forEach(
-b=>b.style.display="none"
-);
-
-
-}
-
-}
-
-
-carregar();
+    // Inicializa o Quiz
+    loadQuestion();
+});
