@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnTheme = document.getElementById('btn-theme');
     const htmlElement = document.documentElement;
 
-    // Verifica preferência salva ou padrão do sistema operacional
     const savedTheme = localStorage.getItem('theme');
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -46,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnDecrease = document.getElementById('btn-font-decrease');
     const btnReset = document.getElementById('btn-font-reset');
 
-    let currentFontScale = 100; // Porcentagem em relação aos 100% (16px base)
+    let currentFontScale = 100;
     const minScale = 85;
     const maxScale = 140;
     const step = 15;
@@ -73,35 +72,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-       3. QUIZ INTERATIVO
+       3. QUIZ INTERATIVO (COM 6 PERGUNTAS)
        ========================================================================== */
     const quizData = [
         {
-            question: "O que são 'Dark Patterns' no contexto de UX Design?",
+            question: "O que são 'Dark Patterns' (Padrões Obscuros) no contexto de UX Design?",
             options: [
-                "Interfaces que usam telas escuras para economizar bateria.",
-                "Estratégias de design criadas para manipular o usuário a realizar ações não planejadas.",
-                "Erros de código que quebram o layout do site."
+                "Interfaces com fundo escuro projetadas para economizar bateria.",
+                "Estratégias de design criadas para induzir ou manipular o usuário a realizar ações não planejadas.",
+                "Erros de código CSS que deixam o layout desformatado."
             ],
             correct: 1
         },
         {
-            question: "Qual das opções é essencial para tornar imagens acessíveis a leitores de tela?",
+            question: "Qual elemento é fundamental para garantir que imagens sejam compreendidas por leitores de tela?",
             options: [
-                "Aumentar o brilho da imagem.",
-                "Utilizar o atributo 'alt' com uma descrição significativa da imagem.",
-                "Inserir a imagem como plano de fundo via CSS."
+                "Aumentar o brilho e a saturação da imagem.",
+                "Inserir a imagem através de propriedades CSS de background-image.",
+                "Utilizar o atributo 'alt' com um texto alternativo claro e descritivo."
             ],
-            correct: 1
+            correct: 2
         },
         {
-            question: "Por que a navegação por teclado é fundamental para a acessibilidade web?",
+            question: "Por que a navegação por teclado é indispensável para a acessibilidade na web?",
             options: [
-                "Atende pessoas com deficiência motora, visual ou que não utilizam mouse.",
-                "Serve apenas para programadores navegarem mais rápido.",
-                "É um recurso opcional que não impacta a experiência do usuário."
+                "Garante o acesso a pessoas com deficiência motora, visual ou que não utilizam mouse.",
+                "É um recurso exclusivo para desenvolvedores inspecionarem o código mais rápido.",
+                "Serve apenas para navegar quando o cursor do mouse estiver quebrado."
             ],
             correct: 0
+        },
+        {
+            question: "Qual é o principal objetivo das diretrizes da WCAG (Web Content Accessibility Guidelines)?",
+            options: [
+                "Fornecer recomendações internacionais para tornar o conteúdo web acessível a todas as pessoas.",
+                "Definir a paleta de cores padrão das maiores empresas de tecnologia.",
+                "Aumentar a velocidade do carregamento de scripts no navegador."
+            ],
+            correct: 0
+        },
+        {
+            question: "O que significa 'Sobrecarga Cognitiva' na experiência do usuário (UX)?",
+            options: [
+                "Quando um servidor fica fora do ar devido ao excesso de acessos simultâneos.",
+                "Excesso de estímulos, textos ou elementos visuais na tela que dificultam o processamento de informação pelo cérebro.",
+                "O tempo que o usuário leva para fazer o download de um aplicativo."
+            ],
+            correct: 1
+        },
+        {
+            question: "Por que o indicador de foco visível (:focus-visible) não deve ser removido dos elementos interativos?",
+            options: [
+                "Pois impede que o site mude para o modo escuro.",
+                "Porque permite que usuários que navegam via teclado saibam exatamente onde estão na tela.",
+                "Não tem impacto prático na experiência do usuário."
+            ],
+            correct: 1
         }
     ];
 
@@ -140,7 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectOption(selectedBtn, selectedIndex, correctIndex) {
         const buttons = quizOptionsEl.querySelectorAll('.quiz-option-btn');
         
-        // Desabilita todos os botões após a seleção
         buttons.forEach((btn, index) => {
             btn.disabled = true;
             if (index === correctIndex) {
@@ -157,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         btnNextQuestion.classList.remove('btn-hidden');
-        btnNextQuestion.focus(); // Move o foco para o botão de próxima pergunta
+        btnNextQuestion.focus();
     }
 
     btnNextQuestion.addEventListener('click', () => {
